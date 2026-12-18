@@ -2,57 +2,66 @@ English | [中文](README.zh.md)
 
 # Skill Authoring
 
-A skill that teaches agents how to write better skills — and is itself the best example of its own rules. Drawn from Anthropic and OpenAI official documentation, the agentskills.io specification, and real-world community experience.
+`skill-authoring` helps you turn a recurring task into an Agent Skill, review an existing `SKILL.md`, and test whether another agent can use it in a fresh session.
 
-## What this is
-
-When you ask an agent to create a skill, it often produces a wall of text that looks professional but breaks down in practice:
-
-* descriptions that never trigger;
-* bodies cluttered with obvious explanations, burning through context;
-* directory structures blindly copied from software projects.
-
-This skill does one thing: it tells usable apart from good. And it uses its own design as the example — a Task Routing table up front (Activation Over Storage), a body that bluntly explains it's teaching one structure while also showing another (Progressive Disclosure), and every design principle paired with an anti-pattern check that puts the rule, the test, and the failure modes in one reading block.
+Start with a correction you keep making. If an agent regularly flags unrelated edits without showing any evidence, you can turn that feedback into a rule for future reviews.
 
 ## Installation
 
-Copy `SKILL.md` into your agent's skills directory:
+For everyday use, copy [SKILL.md](SKILL.md) to the directory for your agent below. To evaluate `skill-authoring` itself, also copy [evals/evals.json](evals/evals.json), keeping the `evals/` subdirectory.
 
-| Agent | Install path |
-|---|---|
-| OpenCode / Codex | `~/.agents/skills/skill-authoring/` |
-| Claude Code | `~/.claude/skills/skill-authoring/` |
-| Cursor | `.cursor/skills/skill-authoring/` |
+| Agent | All projects | One project, relative to its root |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills/skill-authoring/` | `.agents/skills/skill-authoring/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.agents/skills/skill-authoring/` | `.opencode/skills/skill-authoring/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/skill-authoring/` | `.claude/skills/skill-authoring/` |
+| [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/skill-authoring/` | `.cursor/skills/skill-authoring/` |
 
-Or clone the repository:
+For a fresh installation with Codex or OpenCode, you can clone the full repository, including the evaluations.
 
 ```bash
 git clone https://github.com/Ronifue/skill-authoring.git ~/.agents/skills/skill-authoring
 ```
 
-## What is inside
+## Try it
 
-A single-file skill, 328 lines in total. Opens with a Task Routing table so you can jump straight to what you need. A Quickstart gives you a minimal copy-paste skill skeleton.
+Ask your agent to draft a skill you can use in another session.
 
-Six design principles, each paired with a Check question and an inline anti-pattern warning. The rule, its test, and the common failure modes sit together in one reading block. A Decision Tree maps whether to create a skill, save a reference, or use a one-time prompt. A Degrees of Freedom framework teaches you to pick the right skill shape based on task fragility.
+> Use `skill-authoring` to write a read-only skill that checks whether a diff goes beyond my request. For each finding, quote my request and the relevant diff lines. If everything is in scope, say so. Return the complete `SKILL.md` here.
 
-Four common patterns, each with concrete examples (gotchas, templates, checklists, validation loops). A P0-P2 quality checklist you can use for self-testing. Also covers cross-harness thin shells, anti-drift maintenance, and auditing third-party skills.
+Give a fresh session the generated skill, a request to fix a typo in a button label, and a diff that also changes a timeout. The reviewer should flag the timeout change and cite both sources. Try again with only the typo fix. The reviewer should report no scope issues.
 
-## Relationship to prompt-writing skills
+## Work with an existing skill
 
-Skills that handle prompt authoring take care of language: phrasing, XML sections, safety boundaries. This skill takes care of architecture: file placement, routing design, progressive disclosure. The two are orthogonal — use both, just trigger them for different tasks.
+| Goal | Example request |
+|---|---|
+| [Review the instructions](SKILL.md#review) | “Find conflicting rules in this skill. Show an input that would lead to two different actions.” |
+| [Simplify the skill](SKILL.md#design-questions) | “Consolidate the repeated approval rules. Preserve the internal preview exception and check that other releases still require approval.” |
+| [Diagnose activation](SKILL.md#diagnose-activation) | “My invoice skill works when I select it manually. Why does it get skipped when I ask to reconcile invoices?” |
+| [Check safety before installation](SKILL.md#assess-safety) | “Inspect this offline summarizer. What data could its setup script send elsewhere?” |
+
+Reviews, plans, and diagnoses are read-only. Ask explicitly to apply changes when you want the agent to edit files and verify the result.
+
+## Evaluate `skill-authoring`
+
+For a quick self-review, ask `skill-authoring` to review [its own instructions](SKILL.md#review) and explain where the review ends. It should report its findings and stop. For a [behavioral evaluation](SKILL.md#verify), use [evals/evals.json](evals/evals.json).
+
+- **10 task cases** — Give a fresh session the `prompt` and any `files` listed for the case. Afterward, compare the result with `expected_output` and any `assertions`. For creation tasks, test the generated skill on a new input as in the example above.
+- **8 selection queries** — Show the selector only the `query` and the metadata your client exposes. Compare its choice with `should_trigger`. To confirm that the client actually loaded the skill, check its loading trace.
+
+When comparing revisions, keep the requests, model, settings, and tools the same. Record which failures the revision fixes and which previously working cases regress.
 
 ## Credits
 
-This skill draws from:
+This guide draws on the following sources.
 
 - [Anthropic Agent Skills documentation](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills)
 - [OpenAI Codex Skills guide](https://developers.openai.com/codex/skills)
-- [agentskills.io specification](https://agentskills.io)
+- [Agent Skills specification](https://agentskills.io/specification) and [authoring best practices](https://agentskills.io/skill-creation/best-practices)
 - [COMPASS Skill Writing Tutorial](https://dongshuyan.com/compass-skills/skill-writing-tutorial.html) by dongshuyan
 - [Linux DO — How to Write a Good Skill](https://linux.do/t/topic/1923706) by woji_666
 - Community patterns from agentpatterns.ai, Perplexity research, and mgechev's best practices
 
-Learn more on [Linux DO](https://linux.do/)
+## License
 
-License: MIT
+[MIT](LICENSE)

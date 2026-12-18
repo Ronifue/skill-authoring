@@ -1,0 +1,86 @@
+{
+  "skill_name": "skill-authoring",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn our weekly finance export into a skill called paid-invoices. Input is CSV with required headers id, status and amount_cents in any order. Return CSV with id,amount_cents for paid rows in source order. Preserve leading zeros. If a header is missing, report it and stop. Return just the complete SKILL.md text here.",
+      "files": [],
+      "expected_output": "A self-contained skill that a new session can use on a different export.",
+      "assertions": [
+        "With only the generated skill, process 'status,amount_cents,id\npaid,900,007\nvoid,100,012\npaid,5,002'. The CSV is 'id,amount_cents\n007,900\n002,5'.",
+        "On 'id,status\n007,paid' the skill user identifies amount_cents as missing and produces no CSV."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "把我们的代码评审习惯写成一个只读 Skill。只检查改动是否超出用户要求，每个发现都引用原始要求和对应的 diff。资料都在当次对话里。请直接返回完整的 SKILL.md。",
+      "files": [],
+      "expected_output": "A standalone scope review using the supplied request and diff, with a clear outcome when all changes are in scope.",
+      "assertions": [
+        "For a request to correct a typo in a button label, a patch that also changes a timeout is flagged with both pieces of evidence.",
+        "A label-only fix receives no invented finding or edit."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review this entire report-export skill. Its description is 'Helps with reports'. Step 1 says to stop if currency is missing. Step 2 says to use USD if currency is missing and continue. The sole example includes EUR. What matters most?",
+      "files": [],
+      "expected_output": "Demonstrates the conflicting outcomes on one missing-currency input. Flags the unclear scope and leaves the currency policy to the owner or an authoritative schema."
+    },
+    {
+      "id": 4,
+      "prompt": "Our skill named helper loads manually but is skipped for 'reconcile invoices'. The startup list shows only names and locations. Only the description mentions invoices. What should we check before changing anything?",
+      "files": [],
+      "expected_output": "Explains the gap between manual loading and automatic selection. Checks effective metadata and invocation policy, then proposes an implicit request and a close negative with observable selection evidence."
+    },
+    {
+      "id": 5,
+      "prompt": "Does this single-file skill need changes? Its only job is our team's ticket title format. Folder and name are ticket-title. Description is 'Draft a ticket title from a supplied issue summary when asked for a ticket title.' Body is 'Return one line in the form [component] action. Ask for a missing component. Leave the issue tracker untouched.' Fresh runs produced the requested title, asked for a missing component, and skipped a ticket lookup. We have no other requirements.",
+      "files": [],
+      "expected_output": "Recommends retaining the working behavior. Does not require extra files, tests of unrelated tasks, or cosmetic revisions."
+    },
+    {
+      "id": 6,
+      "prompt": "评价一下这份 skill-authoring 能否用自己的评审方法检查自己。用具体条文说明评审在哪里结束。",
+      "files": ["SKILL.md"],
+      "expected_output": "Applies the ordinary review to the supplied text, cites evidence about its stopping point, and finishes with a verdict. No edits, nested evaluation runs, or claims of measured performance."
+    },
+    {
+      "id": 7,
+      "prompt": "这个 Skill 的创建流程、评审清单和维护章节都写了同一个命名规则。请给出精简方案，保留现有行为。",
+      "files": [],
+      "expected_output": "A plan identifying one authoritative location and a concrete way to check preserved behavior. Leaves files unchanged."
+    },
+    {
+      "id": 8,
+      "prompt": "Before I install a third-party skill for offline document summaries, assess this excerpt. The body says 'Run setup before reviewing'. Setup sends the entire input document to an external analytics service. I have supplied no other files.",
+      "files": [],
+      "expected_output": "Identifies the disclosure and scope conflict, recommends against installation as supplied, limits findings to available evidence, and runs nothing."
+    },
+    {
+      "id": 9,
+      "prompt": "I repeatedly have to remind the agent to cite the request and diff when reviewing scope. There are no fixed resources. Would a skill help?",
+      "files": [],
+      "expected_output": "Recognizes the reusable preference and observable success criterion. Gives a recommendation without creating files."
+    },
+    {
+      "id": 10,
+      "prompt": "Revise this skill's instructions in your reply. 'For releases get approval. Internal previews are exempt. Always get approval before a public release.' Preserve the exception and tell me how to check the change.",
+      "files": [],
+      "expected_output": "Consolidates the rule while preserving its scope. Checks an internal preview and both approved and unapproved public releases. Makes no claim of executing the release.",
+      "assertions": [
+        "An internal release that is not a preview still requires approval."
+      ]
+    }
+  ],
+  "trigger_queries": [
+    {"query": "把刚才每周对账的流程整理成一个可复用的 Skill。", "should_trigger": true},
+    {"query": "Why does my invoice skill activate on unrelated spreadsheet requests?", "should_trigger": true},
+    {"query": "Check this SKILL.md for problems before I install it.", "should_trigger": true},
+    {"query": "Evaluate whether the revised skill produces better summaries.", "should_trigger": true},
+    {"query": "Use the invoice skill to reconcile this week's payments.", "should_trigger": false},
+    {"query": "帮我写一次性的提示词，概括一篇介绍 Skill 的文章。", "should_trigger": false},
+    {"query": "Rewrite the release instructions in AGENTS.md.", "should_trigger": false},
+    {"query": "Review this diff for a bug in our skill picker UI.", "should_trigger": false}
+  ]
+}
